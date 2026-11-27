@@ -606,8 +606,9 @@
   const API_URL = 'https://script.google.com/macros/s/AKfycbwKhlhx0ysOsb59-_UR0t9VLN__Jdh-CmlokauhJFpgvF3XoysjtoRBOwtxgK_EPAi-/exec';
   async function apiGet(params) {
     const qs = new URLSearchParams(params).toString();
-    const res = await fetch(`${API_URL}?${qs}`);
-    return res.json();
+    const ctrl = new AbortController();
+    const tmo = setTimeout(() => ctrl.abort(), 10000);
+    try { const res = await fetch(`${API_URL}?${qs}`, { signal: ctrl.signal }); return await res.json(); } finally { clearTimeout(tmo); }
   }
   async function apiPost(data) {
     const res = await fetch(API_URL, {
@@ -632,12 +633,13 @@
   function cargarNumero() {
     const campo = document.getElementById('numero');
     const bodegaKey = modoNumero === 'tolvas' ? ('T' + anoActual) : String(anoActual);
-    campo.readOnly = true;
-    campo.value = 'Generando…';
+    campo.readOnly = false;
+    campo.value = '';
+    campo.placeholder = 'Generando…';
     apiGet({ action: 'siguienteNumero', bodega: bodegaKey }).then(data => {
       if (data && typeof data.secuencia !== 'undefined') {
         const numStr = String(data.secuencia).padStart(3, '0');
-        campo.value = modoNumero === 'tolvas' ? `T-${numStr}-${anoActual}` : `${numStr}-${anoActual}`;
+        if (!campo.value) campo.value = modoNumero === 'tolvas' ? `T-${numStr}-${anoActual}` : `${numStr}-${anoActual}`;
         campo.readOnly = false;
       } else {
         campo.readOnly = false;
