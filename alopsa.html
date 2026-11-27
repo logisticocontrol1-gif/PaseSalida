@@ -148,9 +148,11 @@
         <div class="section-label">Quien despacha</div>
         <select class="firma-input" id="despacha-cargo" onchange="onDespachaCargoChange()" style="margin-top:5px;">
           <option value="">— Seleccionar cargo —</option>
+          <option value="ABG">AUXILIAR DE BODEGA</option>
           <option value="ACL">AUXILIAR DE CONTROL LOGÍSTICO</option>
-          <option value="ASR">AUXILIAR DE SOPORTE DE REGISTROS</option>
-          <option value="AST">ASISTENTE DE CONTROL</option>
+          <option value="ACP">AUXILIAR DE COMPRAS</option>
+          <option value="ECR">ENCARGADO DE CONTROL Y REGISTROS</option>
+          <option value="SUB">SUPERVISOR DE BODEGAS</option>
           <option value="OTR">Otros</option>
         </select>
         <div id="despacha-nombre-wrap" style="display:none; margin-top:5px;"></div>
@@ -257,14 +259,18 @@
 
   // ── QUIEN DESPACHA
   const DESPACHA_NOMBRES = {
-    ACL: ['Misael Gomez','Lester Perez','Marlin Ramirez','Anderson Castañeda','Lourdes Borja','Manuel Arias','Christofer Garcia','Jhoel Guzman','Gustavo Duarte'],
-        ASR: ['Leidi Chun','Keita Ruano'],
-    AST: ['Everth Leal','Lcda. Roxana Villeda'],
+    ABG: ['Christopher García','Leidi Chun','Luis Fernando Del Cid','Johanan Gómez','Edgar Vicente Xiloj','Keita Ruano','Kelly Rodas','Anderson Castañeda','Gustavo Duarte','Kevin Orellana'],
+    ACL: ['Heycel Galván','Manuel Arias'],
+    ACP: ['William Top','Lourdes Borja','Lester Pérez','Marlin Jolom','Melanye Pineda','Nataly Cabrera','Meykelin García'],
+    ECR: ['Meylin Lorenzana'],
+    SUB: ['Everth Leal'],
   };
   const CARGO_LABELS = {
+    ABG: 'AUXILIAR DE BODEGA',
     ACL: 'AUXILIAR DE CONTROL LOGÍSTICO',
-    ASR: 'AUXILIAR DE SOPORTE DE REGISTROS',
-    AST: 'ASISTENTE DE CONTROL',
+    ACP: 'AUXILIAR DE COMPRAS',
+    ECR: 'ENCARGADO DE CONTROL Y REGISTROS',
+    SUB: 'SUPERVISOR DE BODEGAS',
     OTR: ''
   };
 
@@ -299,7 +305,7 @@
       wrap.style.display = 'block';
       const sel = document.createElement('select');
       sel.id = 'piloto-nombre'; sel.className = 'firma-input';
-                  sel.innerHTML = '<option value="">— Seleccionar piloto —</option><option>Luis Ceron</option><option>Everth Leal</option><option>David Silva</option><option>Marlon Guerra</option><option>Misael Gomez</option><option>Keita Ruano</option>';
+                  sel.innerHTML = '<option value="">— Seleccionar piloto —</option><option>Luis Ceron</option><option>Everth Leal</option><option>David Silva</option><option>Marlon Guerra</option><option>Johanan Gómez</option><option>Keita Ruano</option>';
       wrap.appendChild(sel);
 
       placaWrap.style.display = 'block';
