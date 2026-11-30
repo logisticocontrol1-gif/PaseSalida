@@ -230,12 +230,11 @@
   </div>
 
   <div class="legend">
-    <div class="chip"><b>3 fijos</b>&nbsp;— 2 días cada uno: Lourdes Borja, Anderson Castañeda, Gustavo Aucar</div>
-    <div class="chip">Sábados: <b>2 de los 3 llegan</b>&nbsp;(7:00 a.m. – 12:00 p.m.) y 1 descansa — el equipo coordina la rotación entre ellos</div>
-    <div class="chip"><b>Misael &amp; Keitha</b>&nbsp;no entran en la rotación de limpieza — siempre de apoyo</div>
-    <div class="chip">Turno noche&nbsp;<b>recorre 1 bodega</b>&nbsp;distinta de Predios cada noche</div>
-    <div class="chip">Martes: <b class="reemp-marlin">Natalia Conde</b>&nbsp;(en lugar de Marlin) cubre solo la hora de almuerzo (12–2 pm), no el día completo</div>
-    <div class="chip"><b>Anderson</b>&nbsp;también apoya en MQ el medio día de los lunes, en lugar de Marlin</div>
+    <div class="chip"><b>2 fijos</b>&nbsp;— Lourdes Borja y Gustavo Aucar, con el <b>rotativo de día</b> (Johanan Gómez o Keita Ruano, según la semana)</div>
+    <div class="chip">Limpieza: <b>Lourdes</b> lun, jue y vie · <b>Gustavo</b> mar, mié y sáb</div>
+    <div class="chip">Almuerzo (12–2 pm): Gustavo lun y jue · <b>Anderson</b> mar · Lourdes mié · rotativo de día vie</div>
+    <div class="chip">Sábados: rotativo de día 6:00–12:00 · Gustavo y Lourdes 7:00–12:00</div>
+    <div class="chip">Martes: el rotativo entra a las 11:00 a.m. porque en la mañana está en MQ</div>
     <div class="chip">Apoyo a MQ hoy: <span id="apoyo-mq-texto">—</span></div>
   </div>
 
@@ -274,15 +273,12 @@
   </div>
 
   <div class="legend">
-    <div class="chip">Todos manejan un horario habitual de&nbsp;<b>7 am – 5 pm</b>&nbsp;— este calendario solo indica quién cubre el horario extendido hasta las 6 pm cada día</div>
     <div class="chip"><b>Leydi</b>&nbsp;tiene su base en MQ todos los días</div>
-    <div class="chip"><b>Lester, Cristhofer y <span class="reemp-marlin">Natalia Conde</span></b>&nbsp;rotan la limpieza en Porta, 2 días cada uno</div>
-    <div class="chip">Los días de Marlin los cubren&nbsp;<b>Natalia Conde y Mykelin García</b>, una por semana — esta semana: <b class="reemp-marlin">Natalia Conde</b>; la próxima: <b id="reemp-siguiente">Mykelin García</b></div>
-    <div class="chip">El horario de&nbsp;<b>ingreso a MQ</b>&nbsp;varía por día — Lester se traslada de Porta a MQ cuando le toca</div>
-    <div class="chip">Quien está&nbsp;<b>hasta las 6 pm</b>&nbsp;cubre el medio día en MQ (Lun–Vie)</div>
-    <div class="chip"><b>Misael &amp; Keitha</b>&nbsp;(auxiliares de Predios) cubren Porta los días que Lester está en MQ</div>
-    <div class="chip"><b>Marlin</b>&nbsp;ya no se traslada a MQ por el momento — Anderson (Transportes) cubre su medio día ahí los lunes</div>
-    <div class="chip">El auxiliar de&nbsp;<b>turno día</b>&nbsp;(Misael Gómez o Keitha Ruano, según la semana) cubre MQ desde las 6:00 a.m. todos los días hasta que llegue Leydi — no se retira antes</div>
+    <div class="chip"><b>Natalie y Mykelyn</b>&nbsp;ingresan en MQ o Porta según el día</div>
+    <div class="chip">Limpieza de Porta: <b>Mykelyn</b> lun y mar · <b>Natalie</b> mié y vie · <b>Anderson</b> jue y sáb</div>
+    <div class="chip">Medio día en MQ (12–2 pm): Natalie lun · Leydi mar y vie · Anderson mié · Mykelyn jue</div>
+    <div class="chip">El <b>rotativo de día</b> cubre MQ de 6:00 a 11:00 a.m. los martes y apoya Porta mié y jue</div>
+    <div class="chip">Sábados: Leydi MQ, Mykelyn y Natalie Porta, Anderson — todos 7:00 a.m. a 12:00 p.m.</div>
   </div>
 
   <div class="week current">
@@ -319,32 +315,35 @@
   // el día de Lourdes (miércoles).
   var TRANSPORTE = [
     {dia:'Lunes', ingreso:[
-        {persona:'Gustavo Aucar',      horario:'7:00 a.m. – 5:00 p.m.'},
-        {persona:'Anderson Castañeda', horario:'8:00 a.m. – 6:00 p.m.'},
-        {persona:'Lourdes Borja',      horario:'7:00 a.m. – 5:00 p.m.'}
-      ], limpieza:'Lourdes Borja', almuerzo:'Christopher'},
+        {persona:'__AUX_DIA__', horario:'6:00 a.m. – 4:00 p.m.'},
+        {persona:'Lourdes Borja', horario:'7:00 a.m. – 5:00 p.m.'},
+        {persona:'Gustavo Aucar', horario:'8:00 a.m. – 6:00 p.m.'}
+      ], limpieza:'Lourdes Borja', almuerzo:'Gustavo Aucar'},
     {dia:'Martes', ingreso:[
-        {persona:'Gustavo Aucar',      horario:'7:00 a.m. – 5:00 p.m.'},
-        {persona:'Anderson Castañeda', horario:'7:00 a.m. – 5:00 p.m.'},
-        {persona:'Lourdes Borja',      horario:'8:00 a.m. – 6:00 p.m.'}
-      ], limpieza:'Anderson Castañeda', almuerzo:'__REEMP__'},
+        {persona:'__AUX_DIA__', horario:'11:00 a.m. – 4:00 p.m. (en la mañana está en MQ)'},
+        {persona:'Gustavo Aucar', horario:'7:00 a.m. – 5:00 p.m.'},
+        {persona:'Lourdes Borja', horario:'8:00 a.m. – 6:00 p.m.'}
+      ], limpieza:'Gustavo Aucar', almuerzo:'Anderson Castañeda'},
     {dia:'Miércoles', ingreso:[
-        {persona:'Gustavo Aucar',      horario:'8:00 a.m. – 6:00 p.m.'},
-        {persona:'Anderson Castañeda', horario:'7:00 a.m. – 5:00 p.m.'},
-        {persona:'Lourdes Borja',      horario:'7:00 a.m. – 5:00 p.m.'}
-      ], limpieza:'Gustavo Aucar', almuerzo:'Lourdes'},
+        {persona:'__AUX_DIA__', horario:'6:00 a.m. – 4:00 p.m.'},
+        {persona:'Lourdes Borja', horario:'7:00 a.m. – 5:00 p.m.'},
+        {persona:'Gustavo Aucar', horario:'8:00 a.m. – 6:00 p.m.'}
+      ], limpieza:'Gustavo Aucar', almuerzo:'Lourdes Borja'},
     {dia:'Jueves', ingreso:[
-        {persona:'Gustavo Aucar',      horario:'7:00 a.m. – 5:00 p.m.'},
-        {persona:'Anderson Castañeda', horario:'8:00 a.m. – 6:00 p.m.'},
-        {persona:'Lourdes Borja',      horario:'7:00 a.m. – 5:00 p.m.'}
-      ], limpieza:'Lourdes Borja', almuerzo:'Gustavo'},
+        {persona:'__AUX_DIA__', horario:'6:00 a.m. – 4:00 p.m.'},
+        {persona:'Gustavo Aucar', horario:'7:00 a.m. – 5:00 p.m.'},
+        {persona:'Lourdes Borja', horario:'8:00 a.m. – 6:00 p.m.'}
+      ], limpieza:'Lourdes Borja', almuerzo:'Gustavo Aucar'},
     {dia:'Viernes', ingreso:[
-        {persona:'Gustavo Aucar',      horario:'8:00 a.m. – 6:00 p.m.'},
-        {persona:'Anderson Castañeda', horario:'7:00 a.m. – 5:00 p.m.'},
-        {persona:'Lourdes Borja',      horario:'7:00 a.m. – 5:00 p.m.'}
-      ], limpieza:'Anderson Castañeda', almuerzo:'Jhoel'},
-    {dia:'Sábado', ingreso:'Rotación interna del equipo — 2 de los 3 llegan (7:00 a.m. – 12:00 p.m.), 1 descansa',
-      limpieza:'Rotación interna del equipo', almuerzo:null}
+        {persona:'__AUX_DIA__', horario:'6:00 a.m. – 4:00 p.m.'},
+        {persona:'Lourdes Borja', horario:'7:00 a.m. – 5:00 p.m.'},
+        {persona:'Gustavo Aucar', horario:'8:00 a.m. – 6:00 p.m.'}
+      ], limpieza:'Lourdes Borja', almuerzo:'__AUX_DIA__'},
+    {dia:'Sábado', ingreso:[
+        {persona:'__AUX_DIA__', horario:'6:00 a.m. – 12:00 p.m.'},
+        {persona:'Gustavo Aucar', horario:'7:00 a.m. – 12:00 p.m.'},
+        {persona:'Lourdes Borja', horario:'7:00 a.m. – 12:00 p.m.'}
+      ], limpieza:'Gustavo Aucar', almuerzo:null}
   ];
 
   function ingresoCellHtml(ingreso){
@@ -358,31 +357,39 @@
   }
   var MQ = [
   {"dia": "Lunes", "ingreso": [
-      {"persona": "__AUX_DIA__", "horario": "6:00 a.m. – 7:00 a.m. — base en MQ hasta que llegue Leydi"},
-      {"persona": "Leydi", "horario": "7:00 a.m. – 5:00 p.m."}
-    ], "limpiezaPorta": "Lester Pérez", "medioDia": "Anderson Castañeda"},
+      {"persona": "Leydi", "horario": "7:00 a.m. – 5:00 p.m. (MQ)"},
+      {"persona": "Natalie", "horario": "7:00 a.m. – 5:00 p.m. (MQ)"},
+      {"persona": "Mykelyn", "horario": "7:00 a.m. – 5:00 p.m. (Porta)"}
+    ], "limpiezaPorta": "Mykelyn", "medioDia": "Natalie"},
   {"dia": "Martes", "ingreso": [
-      {"persona": "__AUX_DIA__", "horario": "6:00 a.m. – 11:00 a.m. — base en MQ hasta que llegue Leydi"},
-      {"persona": "Leydi", "horario": "11:00 a.m. – 6:00 p.m."}
-    ], "limpiezaPorta": "Lester Pérez", "medioDia": "Leydi"},
+      {"persona": "__AUX_DIA__", "horario": "6:00 a.m. – 11:00 a.m. (MQ)"},
+      {"persona": "Leydi", "horario": "11:00 a.m. – 6:00 p.m. (MQ)"},
+      {"persona": "Mykelyn", "horario": "7:00 a.m. – 5:00 p.m. (Porta)"},
+      {"persona": "Natalie", "horario": "7:00 a.m. – 5:00 p.m. (Porta)"}
+    ], "limpiezaPorta": "Mykelyn", "medioDia": "Leydi"},
   {"dia": "Miércoles", "ingreso": [
-      {"persona": "__AUX_DIA__", "horario": "6:00 a.m. – 7:00 a.m. — base en MQ hasta que llegue Leydi"},
-      {"persona": "Leydi", "horario": "7:00 a.m. – 5:00 p.m."},
-      {"persona": "Lester Pérez", "horario": "8:00 a.m. – 6:00 p.m. (Porta)"}
-    ], "limpiezaPorta": "__REEMP__", "medioDia": "Lester Pérez"},
+      {"persona": "Leydi", "horario": "7:00 a.m. – 5:00 p.m. (MQ)"},
+      {"persona": "Mykelyn", "horario": "7:00 a.m. – 5:00 p.m. (MQ)"},
+      {"persona": "Natalie", "horario": "7:00 a.m. – 5:00 p.m. (Porta)"},
+      {"persona": "__AUX_DIA__", "horario": "Apoya Porta"}
+    ], "limpiezaPorta": "Natalie", "medioDia": "Anderson Castañeda"},
   {"dia": "Jueves", "ingreso": [
-      {"persona": "__AUX_DIA__", "horario": "6:00 a.m. – 7:00 a.m. — base en MQ hasta que llegue Leydi"},
-      {"persona": "Leydi", "horario": "7:00 a.m. – 5:00 p.m."},
-      {"persona": "Lester Pérez", "horario": "8:00 a.m. – 6:00 p.m. (Porta)"}
-    ], "limpiezaPorta": "Cristhofer García", "medioDia": "Lester Pérez"},
+      {"persona": "Leydi", "horario": "7:00 a.m. – 5:00 p.m. (MQ)"},
+      {"persona": "Mykelyn", "horario": "7:00 a.m. – 5:00 p.m. (MQ)"},
+      {"persona": "Natalie", "horario": "7:00 a.m. – 5:00 p.m. (Porta)"},
+      {"persona": "__AUX_DIA__", "horario": "Apoya Porta"}
+    ], "limpiezaPorta": "Anderson Castañeda", "medioDia": "Mykelyn"},
   {"dia": "Viernes", "ingreso": [
-      {"persona": "__AUX_DIA__", "horario": "6:00 a.m. – 8:00 a.m. — base en MQ hasta que llegue Leydi"},
-      {"persona": "Leydi", "horario": "8:00 a.m. – 6:00 p.m."}
-    ], "limpiezaPorta": "__REEMP__", "medioDia": "Leydi"},
+      {"persona": "Leydi", "horario": "8:00 a.m. – 6:00 p.m. (MQ)"},
+      {"persona": "Mykelyn", "horario": "7:00 a.m. – 5:00 p.m. (Porta)"},
+      {"persona": "Natalie", "horario": "7:00 a.m. – 5:00 p.m. (Porta)"}
+    ], "limpiezaPorta": "Natalie", "medioDia": "Leydi"},
   {"dia": "Sábado", "ingreso": [
-      {"persona": "__AUX_DIA__", "horario": "6:00 a.m. – 7:00 a.m. — base en MQ hasta que llegue Leydi"},
-      {"persona": "Leydi", "horario": "7:00 a.m. – 12:00 p.m."}
-    ], "limpiezaPorta": "Cristhofer García", "medioDia": null}
+      {"persona": "Leydi", "horario": "7:00 a.m. – 12:00 p.m. (MQ)"},
+      {"persona": "Mykelyn", "horario": "7:00 a.m. – 12:00 p.m. (Porta)"},
+      {"persona": "Natalie", "horario": "7:00 a.m. – 12:00 p.m. (Porta)"},
+      {"persona": "Anderson Castañeda", "horario": "7:00 a.m. – 12:00 p.m."}
+    ], "limpiezaPorta": "Anderson Castañeda", "medioDia": null}
 ]
 ;
 
@@ -409,19 +416,14 @@
   }
   var msPorSemana = 7 * 24 * 60 * 60 * 1000;
 
-  // ---------- Reemplazo de Marlin: Natalia Conde y Mykelin García, 1 cada semana ----------
-  // Cubren los días de Marlin (limpieza de Porta y almuerzo de Transportes del martes).
-  // Ancla: semana que inicia el domingo 8-nov-2026 = Natalia Conde. Cambian cada domingo.
-  var ANCLA_REEMP = new Date(2026, 10, 8);
-  var semReemp = Math.round((domingoDeLaSemana(hoyDate) - ANCLA_REEMP) / msPorSemana);
-  var reempParNatalia = ((semReemp % 2) + 2) % 2 === 0;
-  var reempActual = reempParNatalia ? 'Natalia Conde' : 'Mykelin García';
-  var reempSiguiente = reempParNatalia ? 'Mykelin García' : 'Natalia Conde';
-  TRANSPORTE.forEach(function(r){ if(r.almuerzo === '__REEMP__'){ r.almuerzo = reempActual; } });
-  MQ.forEach(function(r){ if(r.limpiezaPorta === '__REEMP__'){ r.limpiezaPorta = reempActual; } });
-  Array.prototype.forEach.call(document.querySelectorAll('.reemp-marlin'), function(el){ el.textContent = reempActual; });
-  var reempSigEl = document.getElementById('reemp-siguiente');
-  if(reempSigEl){ reempSigEl.textContent = reempSiguiente; }
+  // ---------- Rotativo de día (Johanan / Keita) ----------
+  var ANCLA_X = new Date(2026, 8, 13);
+  var semX = Math.round((domingoDeLaSemana(hoyDate) - ANCLA_X) / msPorSemana);
+  var auxDiaX = (((semX % 2) + 2) % 2 === 0) ? 'Johanan Gómez' : 'Keita Ruano';
+  TRANSPORTE.forEach(function(r){
+    if(r.almuerzo === '__AUX_DIA__'){ r.almuerzo = auxDiaX; }
+    if(Array.isArray(r.ingreso)){ r.ingreso.forEach(function(p){ if(p.persona === '__AUX_DIA__'){ p.persona = auxDiaX; } }); }
+  });
 
   // ---------- Tabla de Transportes ----------
   var tTbody = document.querySelector('#transporte-tabla tbody');
@@ -453,24 +455,24 @@
     document.getElementById('hoy-almuerzo-meta').textContent = 'Domingo: sin asignación';
   }
 
-  // ---------- Auxiliares Misael / Keitha: turno día/noche vigente ----------
-  // Ancla: domingo 13-sep-2026, Misael de día / Keitha de noche esa semana. Cambian cada domingo.
+  // ---------- Auxiliares Johanan / Keita: turno día/noche vigente ----------
+  // Ancla: domingo 13-sep-2026, Johanan de día / Keita de noche esa semana. Cambian cada domingo.
   var ANCLA = new Date(2026, 8, 13); // 13 septiembre 2026 (mes 0-indexado), domingo
   var domingoActual = domingoDeLaSemana(hoyDate);
   var semanasDesdeAncla = Math.round((domingoActual - ANCLA) / msPorSemana);
-  var esParPar = ((semanasDesdeAncla % 2) + 2) % 2 === 0; // true = misma paridad que semana ancla (Misael día)
-  var auxDia = esParPar ? 'Misael Gómez' : 'Keitha Ruano';
-  var auxNoche = esParPar ? 'Keitha Ruano' : 'Misael Gómez';
+  var esParPar = ((semanasDesdeAncla % 2) + 2) % 2 === 0; // true = misma paridad que semana ancla (Johanan día)
+  var auxDia = esParPar ? 'Johanan Gómez' : 'Keita Ruano';
+  var auxNoche = esParPar ? 'Keita Ruano' : 'Johanan Gómez';
 
   // Sustituye el marcador "__AUX_DIA__" (cada mañana, antes de que llegue Leydi a MQ)
-  // por el auxiliar de turno día vigente esta semana (Misael o Keitha, rotan).
+  // por el auxiliar de turno día vigente esta semana (Johanan o Keita, rotan).
   MQ.forEach(function(row){
     row.ingreso.forEach(function(p){
       if(p.persona === '__AUX_DIA__'){ p.persona = auxDia; }
     });
   });
 
-  // Bloque de observación de los auxiliares de apoyo de Predios (Misael/Keitha).
+  // Bloque de observación de los auxiliares de apoyo de Predios (Johanan / Keita).
   // Son personal de apoyo de TODO Predios, no solo de Transportes, por eso el mismo
   // bloque se muestra igual en las dos pestañas (Transportes y MQ).
   function contenidoObsAuxiliares(){
@@ -483,7 +485,7 @@
     '<span class="obs-ico">🔁</span><span>' + contenidoObsAuxiliares() + '</span>';
 
   // Nota de cobertura de Porta: cuando a Lester le toca ir a MQ (miércoles/jueves), el
-  // auxiliar de turno día (Misael/Keitha) cubre el espacio que deja en la oficina de Porta.
+  // auxiliar de turno día (Johanan / Keita) cubre el espacio que deja en la oficina de Porta.
   function notaCoberturaPorta(){
     if(!mqHoyRow){ return ''; }
     var lesterEnMQ = mqHoyRow.ingreso.some(function(p){ return p.persona === 'Lester Pérez'; });
